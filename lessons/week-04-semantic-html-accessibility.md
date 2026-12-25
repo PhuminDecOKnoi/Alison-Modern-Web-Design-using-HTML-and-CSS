@@ -60,7 +60,7 @@ Semantic HTML คือการใช้ tag ที่บอก “ความ
     <nav aria-label="เมนูหลัก">
       <a href="#overview">Overview</a>
       <a href="#lessons">Lessons</a>
-      <a href="#contact">Contact</a>
+      <a href="#resources">Resources</a>
     </nav>
   </header>
 
@@ -99,7 +99,7 @@ Semantic HTML คือการใช้ tag ที่บอก “ความ
     <!--
       aside ใช้กับข้อมูลเสริมที่ไม่ใช่แกนหลักของเนื้อหา
     -->
-    <aside aria-label="แหล่งเรียนรู้เพิ่มเติม">
+    <aside id="resources" aria-label="แหล่งเรียนรู้เพิ่มเติม">
       <h2>Resources</h2>
       <p>อ่านเพิ่มเติมได้จาก MDN และ WHATWG</p>
     </aside>
@@ -205,3 +205,52 @@ h1 = ชื่อหน้าเว็บหรือหัวข้อหลั
 - WHATWG. Sections and outlines. https://html.spec.whatwg.org/multipage/sections.html
 - MDN Web Docs. HTML: A good basis for accessibility. https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
 - MDN Curriculum. Semantic HTML. https://developer.mozilla.org/en-US/curriculum/core/semantic-html/
+
+---
+
+## Modern Web Platform 2026 — Native HTML และ keyboard accessibility
+
+ใช้ link เมื่อเปลี่ยนตำแหน่ง และ button เมื่อทำ action; อย่าเพิ่ม role ที่ซ้ำกับ native semantics. Skip link ช่วยข้ามเมนู; details/summary รองรับการเปิดปิดด้วยคีย์บอร์ด. WCAG 2.2 AA เป็นเป้าหมาย ไม่ใช่การรับรองอัตโนมัติ; ตรวจ contrast 4.5:1 สำหรับข้อความปกติ, 3:1 สำหรับข้อความขนาดใหญ่ และ focus ที่เห็นได้.
+
+### ตัวอย่างที่รันได้ (HTML + CSS)
+
+- [index.html](../examples/week-04/index.html)
+- [style.css](../examples/week-04/style.css)
+
+เปิดด้วย local HTTP server จาก root ของ repository; ตัวอย่างแยกไฟล์เพื่อให้ทดลองได้โดยไม่กระทบตัวอย่างเดิม.
+
+```html
+<!-- skip link อยู่ก่อนเมนู เพื่อให้กด Tab ครั้งแรกไปยังเนื้อหาได้ -->
+<a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+<header><nav aria-label="เมนูหลัก"><a href="#help">คำถาม</a></nav></header>
+<main id="content" tabindex="-1">
+  <h1>เว็บที่เข้าถึงได้</h1>
+  <section id="help" aria-labelledby="help-title">
+    <h2 id="help-title">คำถามที่พบบ่อย</h2>
+    <!-- summary เป็นชื่อที่กดเปิด/ปิดได้ด้วย Enter หรือ Space -->
+    <details><summary>Semantic HTML คืออะไร</summary><p>เลือก element ตามหน้าที่ของข้อมูล</p></details>
+    <!-- ฟอร์มฝึกกรอกข้อมูลเท่านั้น ไม่มีการส่งข้อมูลจริง -->
+    <label for="demo-email">อีเมลตัวอย่าง</label>
+    <input id="demo-email" type="email" autocomplete="off" placeholder="student@example.com">
+  </section>
+</main>
+<footer>สื่อการเรียนรู้</footer>
+```
+
+```css
+/* ใช้ focus ที่ตัดกับพื้นหลัง ไม่ลบ outline */
+:focus-visible { outline: 3px solid #164a85; outline-offset: 3px; }
+.skip-link { position: absolute; inset-block-start: 0; inset-inline-start: 1rem; transform: translateY(-150%); background: white; padding: .5rem; }
+.skip-link:focus { transform: none; }
+input { display: block; max-inline-size: 100%; font: inherit; padding: .5rem; }
+```
+
+### Lab เพิ่มเติมและเกณฑ์ตรวจ
+
+กด Tab, Enter, Space และ Shift+Tab ตรวจ skip link, disclosure และช่องกรอก; ตรวจ Accessibility tree และอัตราส่วน contrast ด้วย DevTools.
+
+- [ ] อธิบายผลที่คาดก่อนทดลองและบันทึกผลจริง
+- [ ] ตรวจบนจอเล็ก/ใหญ่ และใช้ keyboard เมื่อตัวอย่างมี interactive controls
+- [ ] ตรวจ [ตาราง compatibility](../docs/browser-compatibility.md) และบันทึก browser/version
+
+เอกสารอ้างอิงเพิ่มเติม: [มาตรฐาน/คู่มือเฉพาะบท](https://www.w3.org/TR/WCAG22/) · [HTML Living Standard](https://html.spec.whatwg.org/) · [CSS Snapshot 2026](https://www.w3.org/TR/css-2026/)

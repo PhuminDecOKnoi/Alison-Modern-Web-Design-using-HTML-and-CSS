@@ -1,0 +1,11 @@
+/* คำนวณขนาดรวม padding และ border; ไม่รวม margin */
+*, *::before, *::after { box-sizing: border-box; }
+/* ตั้งค่าพื้นฐานที่อ่านง่ายและไม่บังคับความกว้างหน้าจอ */
+body { margin: 0; padding: 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #172b45; background: #fff; }
+main { max-inline-size: 70rem; margin-inline: auto; overflow-wrap: anywhere; }
+a { color: #164a85; }
+:focus-visible { outline: 3px solid #164a85; outline-offset: 3px; }
+/* กำหนดระยะด้านในตามทิศทางการเขียน ไม่ยึดซ้าย-ขวา */
+main { padding-inline: 1rem; }
+/* ใช้ fallback ก่อน แล้วเลือกขนาดตัวอักษรที่ปรับตามหน้าจอ */
+h1 { font-size: 2rem; font-size: clamp(1.5rem, 1rem + 3vw, 3rem); }

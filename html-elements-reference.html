@@ -43,6 +43,9 @@
       margin-bottom: 1.25rem;
     }
 
+    img { max-inline-size: 100%; block-size: auto; }
+    figure { margin-inline: 0; }
+    fieldset { min-inline-size: 0; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -129,7 +132,7 @@
       <h2 id="media-title">3. Image and Figure</h2>
       <figure>
         <!-- alt อธิบายสาระของรูปภาพสำหรับผู้ใช้ screen reader หรือกรณีโหลดรูปไม่ได้ -->
-        <img src="assets/sample-image.svg" alt="ภาพตัวอย่างแสดงโครงสร้างเว็บไซต์ HTML และ CSS" width="420">
+        <img src="assets/sample-image.svg" alt="ภาพตัวอย่างแสดงโครงสร้างเว็บไซต์ HTML และ CSS" width="840" height="480">
         <figcaption>ตัวอย่างการใช้ <code>figure</code>, <code>img</code> และ <code>figcaption</code></figcaption>
       </figure>
     </section>
@@ -192,19 +195,21 @@
 
     <section aria-labelledby="form-title">
       <h2 id="form-title">6. Form</h2>
-      <form action="#" method="post">
+      <p>แบบฝึกหัดเท่านั้น ไม่ส่งข้อมูล โปรดใช้ข้อมูลสมมติ</p>
+      <form><fieldset><legend>ตัวอย่างช่องกรอกข้อมูล</legend>
         <!-- label ต้องเชื่อมกับ input ด้วย for และ id -->
         <label for="student-name">ชื่อผู้เรียน</label>
-        <input id="student-name" name="student-name" type="text" required>
+        <input id="student-name" type="text" required>
 
         <label for="student-email">อีเมล</label>
-        <input id="student-email" name="student-email" type="email" required>
+        <input id="student-email" type="email" required>
 
         <label for="feedback">ข้อเสนอแนะ</label>
-        <textarea id="feedback" name="feedback" rows="4"></textarea>
+        <textarea id="feedback" rows="4"></textarea>
 
-        <button type="submit">ส่งข้อมูล</button>
-      </form>
+        <!-- ปุ่ม reset ล้างข้อมูลโดยไม่ส่งไป server; ไม่มี name จึงไม่ serialize ข้อมูล -->
+        <button type="reset">ล้างข้อมูลตัวอย่าง</button>
+      </fieldset></form>
     </section>
   </main>
 

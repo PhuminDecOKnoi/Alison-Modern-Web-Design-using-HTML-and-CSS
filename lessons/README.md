@@ -55,3 +55,21 @@
 - MDN Web Docs. CSS. https://developer.mozilla.org/en-US/docs/Web/CSS
 - MDN Curriculum. https://developer.mozilla.org/en-US/curriculum/
 - web.dev. Learn CSS. https://web.dev/learn/css
+
+## Modern Web Platform 2026 — Lessons 1–8 upgrade
+
+บทเรียนเดิมเพิ่มเติมด้วย runnable HTML/CSS, comments ภาษาไทย, lab และ progressive enhancement. CSS Snapshot เป็นภาพรวมมาตรฐาน ไม่ใช่เลขเวอร์ชันเดียวหรือผล browser test.
+
+- [Browser compatibility](../docs/browser-compatibility.md)
+- [Regression report](../docs/regression-report.md)
+
+| บท | ตัวอย่าง HTML | CSS |
+|---|---|---|
+| 01 | [เปิดไฟล์](../examples/week-01/index.html) | [stylesheet](../examples/week-01/style.css) |
+| 02 | [เปิดไฟล์](../examples/week-02/index.html) | [stylesheet](../examples/week-02/style.css) |
+| 03 | [เปิดไฟล์](../examples/week-03/index.html) | [stylesheet](../examples/week-03/style.css) |
+| 04 | [เปิดไฟล์](../examples/week-04/index.html) | [stylesheet](../examples/week-04/style.css) |
+| 05 | [เปิดไฟล์](../examples/week-05/index.html) | [stylesheet](../examples/week-05/style.css) |
+| 06 | [เปิดไฟล์](../examples/week-06/index.html) | [stylesheet](../examples/week-06/style.css) |
+| 07 | [เปิดไฟล์](../examples/week-07/index.html) | [stylesheet](../examples/week-07/style.css) |
+| 08 | [เปิดไฟล์](../examples/week-08/index.html) | [stylesheet](../examples/week-08/style.css) |

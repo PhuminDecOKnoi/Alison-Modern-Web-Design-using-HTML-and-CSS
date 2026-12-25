@@ -1,0 +1,22 @@
+/* คำนวณขนาดรวม padding และ border; ไม่รวม margin */
+*, *::before, *::after { box-sizing: border-box; }
+/* ตั้งค่าพื้นฐานที่อ่านง่ายและไม่บังคับความกว้างหน้าจอ */
+body { margin: 0; padding: 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #172b45; background: #fff; }
+main { max-inline-size: 70rem; margin-inline: auto; overflow-wrap: anywhere; }
+a { color: #164a85; }
+:focus-visible { outline: 3px solid #164a85; outline-offset: 3px; }
+/* wrap เมื่อเนื้อหาเกินพื้นที่ ไม่บังคับจำนวนคอลัมน์ */
+.flex-nav, .flex-cards { display: flex; flex-wrap: wrap; gap: 1rem; }
+.flex-nav a { padding: .5rem; }
+.flex-cards > article {
+  /* grow=1 shrink=1 basis=14rem: เริ่มที่ 14rem และแบ่งพื้นที่ */
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  border: 1px solid #526070;
+}
+@media (min-width: 45rem) {
+  /* แกนหลักเป็น row จึงจัด menu ตามแนวนอน */
+  .flex-nav { justify-content: space-between; }
+}

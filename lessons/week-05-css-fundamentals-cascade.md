@@ -141,7 +141,7 @@ p {
 <p id="special-note" class="note">ข้อความนี้จะเป็นสีแดง</p>
 ```
 
-เหตุผล: `#special-note` เป็น ID selector จึงมี specificity สูงกว่า class และ type selector
+เหตุผล: เมื่อทุกกฎอยู่ใน origin, importance และ layer เดียวกัน `#special-note` มี specificity สูงกว่า class และ type selector
 
 ---
 
@@ -208,3 +208,56 @@ Required CSS
 - MDN Web Docs. Cascade and inheritance. https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts
 - web.dev. Learn CSS: Cascade. https://web.dev/learn/css/the-cascade
 - web.dev. Learn CSS: Specificity. https://web.dev/learn/css/specificity
+
+---
+
+## Modern Web Platform 2026 — Selectors Level 4, Cascade Layers และ Nesting
+
+Cascade พิจารณา origin/importance และ layer ก่อน specificity (จากนั้น scoping proximity เมื่อเกี่ยวข้อง และ source order); สำหรับ normal author rules นอก layer ชนะ layered rules. !important กลับลำดับ layer. :is() และ :has() รับ specificity สูงสุดของ argument; :where() มีค่า 0. Native nesting ไม่ใช่ Sass; & อ้างถึง selector แม่. ให้ fallback อยู่นอก @supports เมื่อเป็น enhancement.
+
+### ตัวอย่างที่รันได้ (HTML + CSS)
+
+- [index.html](../examples/week-05/index.html)
+- [style.css](../examples/week-05/style.css)
+
+เปิดด้วย local HTTP server จาก root ของ repository; ตัวอย่างแยกไฟล์เพื่อให้ทดลองได้โดยไม่กระทบตัวอย่างเดิม.
+
+```html
+<main id="content">
+  <h1>ทดลอง Cascade</h1>
+  <article class="demo-card"><h2>การ์ดปกติ</h2><p>ทดสอบลำดับ layer</p><a href="#content">กลับหัวข้อ</a></article>
+  <article class="demo-card"><h2>การ์ดพร้อมตัวเลือก</h2><label><input type="checkbox">เลือกการ์ด</label></article>
+</main>
+```
+
+```css
+/* fallback นอก layer ต้องใช้เฉพาะคุณสมบัติที่ไม่ชนกับ layer ด้านล่าง */
+.demo-card { padding: 1rem; border: 2px solid #64748b; margin-block: 1rem; }
+/* ลำดับ normal declarations: components ชนะ base */
+@layer base, components;
+@layer base {
+  :where(.demo-card) { background: #f1f5f9; }
+}
+@layer components {
+  .demo-card { background: #fff; }
+  .demo-card :is(h2, h3) { color: #164a85; }
+}
+/* ใช้ relational selector เฉพาะเมื่อ browser รองรับ */
+@supports selector(:has(*)) {
+  .demo-card:has(input:checked) { border-color: #176a40; }
+}
+/* nesting: & อ้างอิง .demo-card; fallback link ยังอ่านได้ */
+.demo-card {
+  & a:focus-visible { outline: 3px solid #164a85; }
+}
+```
+
+### Lab เพิ่มเติมและเกณฑ์ตรวจ
+
+ใช้ Computed Styles ตรวจ background; สลับ checkbox แล้วดู border; ทดลอง :where กับ :is และอธิบาย specificity โดยไม่ใช้ !important.
+
+- [ ] อธิบายผลที่คาดก่อนทดลองและบันทึกผลจริง
+- [ ] ตรวจบนจอเล็ก/ใหญ่ และใช้ keyboard เมื่อตัวอย่างมี interactive controls
+- [ ] ตรวจ [ตาราง compatibility](../docs/browser-compatibility.md) และบันทึก browser/version
+
+เอกสารอ้างอิงเพิ่มเติม: [มาตรฐาน/คู่มือเฉพาะบท](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer) · [HTML Living Standard](https://html.spec.whatwg.org/) · [CSS Snapshot 2026](https://www.w3.org/TR/css-2026/)

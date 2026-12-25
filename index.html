@@ -20,6 +20,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#home">ข้ามไปยังเนื้อหา</a>
   <!--
     header คือส่วนหัวของเว็บไซต์
     ใช้เก็บชื่อเว็บ โลโก้ หรือเมนูนำทางหลัก
@@ -41,7 +42,7 @@
   </header>
 
   <!-- main คือพื้นที่เนื้อหาหลักของหน้าเว็บ ควรมีหนึ่งครั้งต่อหนึ่งหน้า -->
-  <main id="home">
+  <main id="home" tabindex="-1">
     <!-- Hero section ใช้เปิดหน้าเว็บและสื่อสารคุณค่าหลักของหลักสูตร -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
@@ -51,7 +52,7 @@
           เรียนรู้การสร้างเว็บไซต์แบบเป็นระบบ ตั้งแต่โครงสร้าง HTML5, Semantic HTML,
           CSS Layout, Flexbox, Grid, Responsive Design และ Accessibility เบื้องต้น
         </p>
-        <div class="hero-actions" aria-label="ปุ่มเริ่มต้นใช้งาน">
+        <div class="hero-actions">
           <a class="button button-primary" href="#lessons">ดูบทเรียน</a>
           <a class="button button-secondary" href="html-elements-reference.html">ดู HTML Tag Reference</a>
         </div>
@@ -68,7 +69,7 @@
       <div class="card-grid three-columns">
         <article class="card">
           <h3>เขียน HTML ได้ถูกโครงสร้าง</h3>
-          <p>เข้าใจ `doctype`, `html`, `head`, `body`, metadata, heading และ semantic tags</p>
+          <p>เข้าใจ <code>doctype</code>, <code>html</code>, <code>head</code>, <code>body</code>, metadata, heading และ semantic tags</p>
         </article>
         <article class="card">
           <h3>ออกแบบ Layout ด้วย CSS</h3>
@@ -89,14 +90,14 @@
       </div>
 
       <div class="lesson-list">
-        <article class="lesson-item"><span>01</span><strong>Introduction to Web, HTML, CSS</strong></article>
-        <article class="lesson-item"><span>02</span><strong>HTML Document Structure</strong></article>
-        <article class="lesson-item"><span>03</span><strong>Text, Links, Images, Lists</strong></article>
-        <article class="lesson-item"><span>04</span><strong>Semantic HTML</strong></article>
-        <article class="lesson-item"><span>05</span><strong>CSS Fundamentals</strong></article>
-        <article class="lesson-item"><span>06</span><strong>Box Model and Display</strong></article>
-        <article class="lesson-item"><span>07</span><strong>Flexbox Layout</strong></article>
-        <article class="lesson-item"><span>08</span><strong>CSS Grid Layout</strong></article>
+        <article class="lesson-item"><span>01</span><strong><a href="examples/week-01/index.html">Introduction to Web, HTML, CSS</a></strong></article>
+        <article class="lesson-item"><span>02</span><strong><a href="examples/week-02/index.html">HTML Document Structure</a></strong></article>
+        <article class="lesson-item"><span>03</span><strong><a href="examples/week-03/index.html">Text, Links, Images, Lists</a></strong></article>
+        <article class="lesson-item"><span>04</span><strong><a href="examples/week-04/index.html">Semantic HTML</a></strong></article>
+        <article class="lesson-item"><span>05</span><strong><a href="examples/week-05/index.html">CSS Fundamentals</a></strong></article>
+        <article class="lesson-item"><span>06</span><strong><a href="examples/week-06/index.html">Box Model and Display</a></strong></article>
+        <article class="lesson-item"><span>07</span><strong><a href="examples/week-07/index.html">Flexbox Layout</a></strong></article>
+        <article class="lesson-item"><span>08</span><strong><a href="examples/week-08/index.html">CSS Grid Layout</a></strong></article>
         <article class="lesson-item"><span>09</span><strong>Responsive Web Design</strong></article>
         <article class="lesson-item"><span>10</span><strong>Forms and Accessibility</strong></article>
         <article class="lesson-item"><span>11</span><strong>Mini Project Workshop</strong></article>
@@ -117,7 +118,7 @@
           <ul class="check-list">
             <li>ใช้ HTML5 document structure ครบถ้วน</li>
             <li>ใช้ semantic tags ตามหน้าที่ของเนื้อหา</li>
-            <li>ใส่ `alt` ในรูปภาพ และ `label` ใน form</li>
+            <li>ใส่ <code>alt</code> ในรูปภาพ และ <code>label</code> ใน form</li>
           </ul>
         </article>
         <article class="card">
@@ -154,18 +155,20 @@
         <h2 id="contact-title">ตัวอย่างฟอร์มติดต่อ</h2>
       </div>
 
-      <form class="contact-form" action="#" method="post">
+      <p>แบบฝึกหัดเท่านั้น ไม่ส่งข้อมูล โปรดใช้ข้อมูลสมมติ</p>
+      <form class="contact-form"><fieldset><legend>ตัวอย่างช่องกรอกข้อมูล</legend>
         <label for="fullname">ชื่อ-นามสกุล</label>
-        <input id="fullname" name="fullname" type="text" placeholder="กรอกชื่อ-นามสกุล" required>
+        <input id="fullname" type="text" placeholder="กรอกชื่อ-นามสกุล" required>
 
         <label for="email">อีเมล</label>
-        <input id="email" name="email" type="email" placeholder="example@email.com" required>
+        <input id="email" type="email" placeholder="example@email.com" required>
 
         <label for="message">ข้อความ</label>
-        <textarea id="message" name="message" rows="5" placeholder="เขียนข้อความของคุณ" required></textarea>
+        <textarea id="message" rows="5" placeholder="เขียนข้อความของคุณ" required></textarea>
 
-        <button type="submit">ส่งข้อความ</button>
-      </form>
+        <!-- ปุ่ม reset ล้างข้อมูลโดยไม่ส่งไป server; ไม่มี name จึงไม่ serialize ข้อมูล -->
+        <button type="reset">ล้างข้อมูลตัวอย่าง</button>
+      </fieldset></form>
     </section>
   </main>
 

@@ -386,3 +386,18 @@ textarea:focus-visible {
     width: 100%;
   }
 }
+
+/* Accessibility: สีอักษรบนพื้นอ่อนต้องตัดกัน และ focus ต้องเห็นชัด */
+.section .eyebrow { color: #805000; }
+.skip-link { position: absolute; z-index: 20; inset-block-start: 0; inset-inline-start: 1rem; transform: translateY(-150%); background: #fff; color: #08385f; padding: .75rem; }
+.skip-link:focus { transform: none; }
+.contact-form { min-inline-size: 0; border: 0; padding: 0; }
+.lesson-item { min-inline-size: 0; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .site-header { position: static; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+  .button:hover { transform: none; }
+}
+
+.contact-form fieldset { min-inline-size: 0; display: grid; gap: .9rem; border: 0; padding: 0; margin: 0; }

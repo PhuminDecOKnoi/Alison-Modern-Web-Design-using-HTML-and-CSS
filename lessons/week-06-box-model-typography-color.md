@@ -49,6 +49,9 @@ margin
 ## 4. Annotated CSS Example
 
 ```css
+/* คำนวณขนาดรวม padding และ border */
+*, *::before, *::after { box-sizing: border-box; }
+
 /*
   กำหนดระบบ theme ขั้นต้น
   ทำให้สีและระยะห่างของเว็บมี consistency
@@ -158,7 +161,7 @@ body {
   <article class="card">
     <h2>HTML Structure</h2>
     <p>เรียนรู้โครงสร้างเอกสาร HTML ที่ถูกต้อง</p>
-    <a href="#">อ่านบทเรียน</a>
+    <a href="../index.html">อ่านบทเรียน</a>
   </article>
 </section>
 ```
@@ -196,3 +199,53 @@ body {
 - web.dev. Learn CSS: Box Model. https://web.dev/learn/css/box-model
 - web.dev. Learn CSS: Typography. https://web.dev/learn/css/typography
 - MDN Web Docs. Color and backgrounds. https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units
+
+---
+
+## Modern Web Platform 2026 — CSS Color, Logical Properties และ fluid typography
+
+CSS Color 4/5 เพิ่ม oklch() และ color-mix(); ค่า L ใน OKLCH สื่อความสว่างเชิงการรับรู้ แต่ไม่รับประกัน contrast. ใช้ sRGB fallback ก่อน modern color. ใช้ clamp(min, preferred, max) กับ rem ผสม vw เพื่อไม่ขัดการซูม; min()/max() ใช้เลือกค่าตามพื้นที่. Box sizing ช่วยคำนวณ content + padding + border; margin ไม่รวมใน border-box.
+
+### ตัวอย่างที่รันได้ (HTML + CSS)
+
+- [index.html](../examples/week-06/index.html)
+- [style.css](../examples/week-06/style.css)
+
+เปิดด้วย local HTTP server จาก root ของ repository; ตัวอย่างแยกไฟล์เพื่อให้ทดลองได้โดยไม่กระทบตัวอย่างเดิม.
+
+```html
+<main id="content">
+  <h1>ระบบสีและระยะห่าง</h1>
+  <article class="sample-card"><h2>การ์ดบทเรียน</h2><p>อ่านง่ายเมื่อขนาดหน้าจอหรือขนาดตัวอักษรเปลี่ยนไป</p></article>
+</main>
+```
+
+```css
+/* width แบบ border-box ไม่รวม margin */
+.sample-card {
+  box-sizing: border-box;
+  inline-size: min(100%, 40rem);
+  padding-block: 1rem;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  border: 2px solid #164a85;
+  background: #edf4fb;
+  color: #172b45;
+  /* หาก oklch ไม่รองรับ จะใช้สีเดิมข้างบน */
+  background: oklch(96% 0.02 250);
+}
+/* ใช้ @supports เพราะค่าที่อยู่ใน custom property อาจ valid ตอน parse แต่ผิดตอนคำนวณ */
+@supports (color: color-mix(in srgb, white, black)) {
+  .sample-card { border-color: color-mix(in srgb, #164a85 85%, black); }
+}
+.sample-card h2 { font-size: clamp(1.25rem, 1rem + 1vw, 2rem); }
+```
+
+### Lab เพิ่มเติมและเกณฑ์ตรวจ
+
+คำนวณกล่อง 300px + padding 20px สองข้าง + border 2px สองข้าง: content-box 344px, border-box 300px; ทดสอบ zoom 200% และ contrast ทั้งสี fallback/modern.
+
+- [ ] อธิบายผลที่คาดก่อนทดลองและบันทึกผลจริง
+- [ ] ตรวจบนจอเล็ก/ใหญ่ และใช้ keyboard เมื่อตัวอย่างมี interactive controls
+- [ ] ตรวจ [ตาราง compatibility](../docs/browser-compatibility.md) และบันทึก browser/version
+
+เอกสารอ้างอิงเพิ่มเติม: [มาตรฐาน/คู่มือเฉพาะบท](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch) · [HTML Living Standard](https://html.spec.whatwg.org/) · [CSS Snapshot 2026](https://www.w3.org/TR/css-2026/)
