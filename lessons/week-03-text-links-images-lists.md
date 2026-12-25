@@ -75,7 +75,7 @@ Heading (`h1` ถึง `h6`) ใช้จัดลำดับความส�
     <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"
        target="_blank"
        rel="noopener noreferrer">
-      MDN HTML Documentation
+      MDN HTML Documentation (เปิดแท็บใหม่)
     </a>
   </p>
 
@@ -87,7 +87,7 @@ Heading (`h1` ถึง `h6`) ใช้จัดลำดับความส�
     -->
     <img src="assets/sample-image.svg"
          alt="ภาพประกอบแนวคิด HTML เป็นโครงสร้าง และ CSS เป็นการนำเสนอ"
-         width="420">
+         width="840" height="480">
 
     <!-- figcaption ใช้อธิบายรูปภาพหรือแผนภาพ -->
     <figcaption>HTML กำหนดโครงสร้าง ส่วน CSS กำหนดรูปแบบการแสดงผล</figcaption>
@@ -167,3 +167,54 @@ Heading (`h1` ถึง `h6`) ใช้จัดลำดับความส�
 - MDN Web Docs. Creating hyperlinks. https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links
 - MDN Web Docs. Images in HTML. https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images
 - MDN Web Docs. Lists. https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Lists
+
+---
+
+## Modern Web Platform 2026 — สื่อที่ยืดหยุ่นและตารางข้อมูล
+
+รูปที่มีสาระใช้ alt ที่บอกหน้าที่ตามบริบท; รูปตกแต่งใช้ alt ว่าง. ระบุ width/height ตามสัดส่วนภาพ เพื่อลดการขยับ layout; ใช้ picture/source สำหรับ art direction หรือ srcset/sizes สำหรับความละเอียดเมื่อมีไฟล์หลายขนาดจริง. ตารางใช้ caption และ scope ไม่ใช้ตารางจัดหน้า.
+
+### ตัวอย่างที่รันได้ (HTML + CSS)
+
+- [index.html](../examples/week-03/index.html)
+- [style.css](../examples/week-03/style.css)
+
+เปิดด้วย local HTTP server จาก root ของ repository; ตัวอย่างแยกไฟล์เพื่อให้ทดลองได้โดยไม่กระทบตัวอย่างเดิม.
+
+```html
+<main id="content">
+  <h1>เนื้อหาและสื่อ</h1>
+  <figure>
+    <!-- ขนาดระบุสัดส่วนจริงของ SVG; CSS ทำให้ย่อลงตามพื้นที่ -->
+    <img src="../../assets/sample-image.svg" width="840" height="480"
+         alt="ภาพแบ่งหน้าที่ HTML เป็นโครงสร้าง และ CSS เป็นรูปแบบ">
+    <figcaption>HTML และ CSS ทำงานร่วมกัน</figcaption>
+  </figure>
+  <!-- รายการซ้อนต้องอยู่ภายใน li -->
+  <ol><li>เตรียมไฟล์<ul><li>HTML</li><li>CSS</li></ul></li></ol>
+  <table>
+    <caption>ตัวอย่างเวลาเรียน</caption>
+    <thead><tr><th scope="col">บท</th><th scope="col">ชั่วโมง</th></tr></thead>
+    <tbody><tr><th scope="row">HTML</th><td>3</td></tr></tbody>
+  </table>
+  <p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">อ่านคู่มือ HTML ของ MDN</a></p>
+</main>
+```
+
+```css
+/* ห้ามภาพล้น container และคงอัตราส่วน */
+img { max-inline-size: 100%; block-size: auto; }
+figure { margin-inline: 0; }
+table { border-collapse: collapse; inline-size: 100%; }
+th, td { padding: .5rem; border: 1px solid #526070; text-align: start; }
+```
+
+### Lab เพิ่มเติมและเกณฑ์ตรวจ
+
+สลับ alt เป็นข้อความว่างเฉพาะภาพตกแต่ง จากนั้นตรวจภาพเมื่อปิดการโหลด; ทดสอบตารางและรายการที่ความกว้าง 320px.
+
+- [ ] อธิบายผลที่คาดก่อนทดลองและบันทึกผลจริง
+- [ ] ตรวจบนจอเล็ก/ใหญ่ และใช้ keyboard เมื่อตัวอย่างมี interactive controls
+- [ ] ตรวจ [ตาราง compatibility](../docs/browser-compatibility.md) และบันทึก browser/version
+
+เอกสารอ้างอิงเพิ่มเติม: [มาตรฐาน/คู่มือเฉพาะบท](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture) · [HTML Living Standard](https://html.spec.whatwg.org/) · [CSS Snapshot 2026](https://www.w3.org/TR/css-2026/)

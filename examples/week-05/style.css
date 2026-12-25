@@ -1,0 +1,26 @@
+/* คำนวณขนาดรวม padding และ border; ไม่รวม margin */
+*, *::before, *::after { box-sizing: border-box; }
+/* ตั้งค่าพื้นฐานที่อ่านง่ายและไม่บังคับความกว้างหน้าจอ */
+body { margin: 0; padding: 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #172b45; background: #fff; }
+main { max-inline-size: 70rem; margin-inline: auto; overflow-wrap: anywhere; }
+a { color: #164a85; }
+:focus-visible { outline: 3px solid #164a85; outline-offset: 3px; }
+/* fallback นอก layer ต้องใช้เฉพาะคุณสมบัติที่ไม่ชนกับ layer ด้านล่าง */
+.demo-card { padding: 1rem; border: 2px solid #64748b; margin-block: 1rem; }
+/* ลำดับ normal declarations: components ชนะ base */
+@layer base, components;
+@layer base {
+  :where(.demo-card) { background: #f1f5f9; }
+}
+@layer components {
+  .demo-card { background: #fff; }
+  .demo-card :is(h2, h3) { color: #164a85; }
+}
+/* ใช้ relational selector เฉพาะเมื่อ browser รองรับ */
+@supports selector(:has(*)) {
+  .demo-card:has(input:checked) { border-color: #176a40; }
+}
+/* nesting: & อ้างอิง .demo-card; fallback link ยังอ่านได้ */
+.demo-card {
+  & a:focus-visible { outline: 3px solid #164a85; }
+}

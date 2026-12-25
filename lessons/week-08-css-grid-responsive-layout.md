@@ -77,11 +77,11 @@
   display: grid;
 
   /*
-    repeat(auto-fit, minmax(240px, 1fr)) คือ pattern สำหรับ responsive grid
+    repeat(auto-fit, minmax(min(100%, 240px), 1fr)) คือ pattern สำหรับ responsive grid
     auto-fit = ให้ browser คำนวณจำนวนคอลัมน์ตามพื้นที่จริง
-    minmax(240px, 1fr) = card กว้างขั้นต่ำ 240px และขยายได้เต็มพื้นที่
+    minmax(min(100%, 240px), 1fr) = ขั้นต่ำไม่เกินพื้นที่จริง และขยายได้เต็มพื้นที่
   */
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 
   /* ระยะห่างระหว่าง row และ column */
   gap: 1.25rem;
@@ -129,7 +129,7 @@
 ```css
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1.25rem;
 }
 ```
@@ -213,3 +213,56 @@ Required
 - MDN Web Docs. Responsive design. https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design
 - web.dev. Learn CSS: Grid. https://web.dev/learn/css/grid
 - W3C. CSS Snapshot 2026. https://www.w3.org/TR/css-2026/
+
+---
+
+## Modern Web Platform 2026 — Grid Level 2, Subgrid และ Container Queries
+
+Grid จัดแถวและคอลัมน์; auto-fit ยุบ track ที่ว่าง ส่วน auto-fill คง track ว่างไว้. minmax(min(100%, 16rem), 1fr) ป้องกันขั้นต่ำกว้างเกินพื้นที่. Subgrid ใช้ track ของ grid แม่; size container query วัด container บรรพบุรุษ ไม่ใช่ viewport และไม่ query ขนาดตัวเองเพื่อจัด style ตัวเองโดยตรง.
+
+### ตัวอย่างที่รันได้ (HTML + CSS)
+
+- [index.html](../examples/week-08/index.html)
+- [style.css](../examples/week-08/style.css)
+
+เปิดด้วย local HTTP server จาก root ของ repository; ตัวอย่างแยกไฟล์เพื่อให้ทดลองได้โดยไม่กระทบตัวอย่างเดิม.
+
+```html
+<main id="content">
+  <h1>Grid และ Container Queries</h1>
+  <div class="query-shell">
+    <div class="modern-grid">
+      <article class="grid-card"><h2>HTML</h2><p>โครงสร้าง</p><a href="#content">กลับหัวข้อ</a></article>
+      <article class="grid-card"><h2>CSS</h2><p>การจัดรูปแบบและการวางเนื้อหาที่ยืดหยุ่น</p><a href="#content">กลับหัวข้อ</a></article>
+      <article class="grid-card"><h2>Accessibility</h2><p>ออกแบบให้ทุกคนใช้งานได้</p><a href="#content">กลับหัวข้อ</a></article>
+    </div>
+  </div>
+</main>
+```
+
+```css
+/* fallback: คอลัมน์ยืดหยุ่นและการ์ดอ่านได้โดยไม่ใช้ subgrid */
+.modern-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.grid-card { display: grid; grid-template-rows: auto 1fr auto; padding: 1rem; border: 1px solid #526070; min-inline-size: 0; }
+@supports (grid-template-rows: subgrid) {
+  /* แต่ละการ์ดครอบ 3 แถวของ grid แม่ ทำให้หัวข้อ/เนื้อหา/ลิงก์จัดแนวตรงกัน */
+  .grid-card { grid-row: span 3; grid-template-rows: subgrid; }
+}
+@supports (container-type: inline-size) {
+  /* container แม่ใช้วัดความกว้างที่มีให้ component */
+  .query-shell { container: lessons / inline-size; }
+  @container lessons (min-width: 40rem) {
+    .grid-card { padding: 1.5rem; }
+  }
+}
+```
+
+### Lab เพิ่มเติมและเกณฑ์ตรวจ
+
+ทดสอบ 320/768/1280px และจำกัดความกว้าง container โดยไม่เปลี่ยน viewport; เปรียบเทียบเมื่อปิด subgrid หรือ container query ใน DevTools.
+
+- [ ] อธิบายผลที่คาดก่อนทดลองและบันทึกผลจริง
+- [ ] ตรวจบนจอเล็ก/ใหญ่ และใช้ keyboard เมื่อตัวอย่างมี interactive controls
+- [ ] ตรวจ [ตาราง compatibility](../docs/browser-compatibility.md) และบันทึก browser/version
+
+เอกสารอ้างอิงเพิ่มเติม: [มาตรฐาน/คู่มือเฉพาะบท](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries) · [HTML Living Standard](https://html.spec.whatwg.org/) · [CSS Snapshot 2026](https://www.w3.org/TR/css-2026/)

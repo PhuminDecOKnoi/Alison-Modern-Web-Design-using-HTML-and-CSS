@@ -26,10 +26,10 @@
 
 | Part | Role | Teaching Note |
 |---|---|---|
-| `<!DOCTYPE html>` | ประกาศให้ browser ใช้ standards mode | ต้องอยู่บรรทัดแรก |
+| `<!DOCTYPE html>` | ประกาศให้ browser ใช้ standards mode | แนะนำให้วางเป็นบรรทัดแรก |
 | `<html lang="th">` | root element และระบุภาษา | สำคัญต่อ accessibility |
 | `<head>` | metadata และ resource | ไม่ใช่พื้นที่แสดงเนื้อหาหลัก |
-| `<meta charset="UTF-8">` | encoding | จำเป็นสำหรับภาษาไทย |
+| `<meta charset="UTF-8">` | encoding | รองรับภาษาไทยและอักขระ Unicode |
 | `<meta viewport>` | responsive viewport | จำเป็นสำหรับ mobile |
 | `<title>` | browser tab title | ควรสื่อความหมาย |
 | `<link rel="stylesheet">` | เชื่อม CSS | แยก structure กับ presentation |
@@ -168,3 +168,45 @@
 - WHATWG. The `html` element and document metadata. https://html.spec.whatwg.org/multipage/semantics.html
 - MDN Web Docs. What's in the head? https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata
 - MDN Web Docs. The HTML document and website structure. https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents
+
+---
+
+## Modern Web Platform 2026 — ไวยากรณ์ HTML และ metadata
+
+Tag คือส่วนไวยากรณ์ เช่น opening tag; element คือโครงสร้างที่ได้จากการ parse. Void elements เช่น meta, link, img, input, br ไม่มี closing tag และเครื่องหมาย / ไม่ได้ทำให้ element อื่นปิดเองใน HTML. Boolean attributes เช่น required มีผลเมื่อปรากฏ แม้เขียน required="false". กำหนด charset ช่วง 1024 ไบต์แรก; หลีกเลี่ยงปิดการซูม.
+
+### ตัวอย่างที่รันได้ (HTML + CSS)
+
+- [index.html](../examples/week-02/index.html)
+- [style.css](../examples/week-02/style.css)
+
+เปิดด้วย local HTTP server จาก root ของ repository; ตัวอย่างแยกไฟล์เพื่อให้ทดลองได้โดยไม่กระทบตัวอย่างเดิม.
+
+```html
+<main id="content">
+  <h1>โครงสร้างเอกสาร</h1>
+  <!-- ระบุภาษาของข้อความที่ต่างจากภาษาหลัก -->
+  <p lang="en">Document structure</p>
+  <!-- time มีค่า datetime ที่เครื่องอ่านได้ -->
+  <p>วันที่ทบทวน <time datetime="2026-12-25">25 ธันวาคม 2569</time></p>
+  <!-- br เป็น void element ใช้ขึ้นบรรทัดในที่อยู่ ไม่ใช่จัดระยะ -->
+  <address>ห้องเรียนสมมติ<br>อาคารเรียน A</address>
+</main>
+```
+
+```css
+/* ใช้ logical sizing ให้เนื้อหาจำกัดความยาวบรรทัด */
+main { max-inline-size: 65ch; margin-inline: auto; }
+/* ระยะย่อหน้าตามแนว block ของเอกสาร */
+p { margin-block: 0 1rem; }
+```
+
+### Lab เพิ่มเติมและเกณฑ์ตรวจ
+
+ตรวจ source และ DOM ว่าตรงกัน; ทดลอง HTML validator ด้วยไฟล์ตัวอย่างและอธิบายความต่างระหว่าง syntax error กับคำแนะนำด้านคุณภาพ.
+
+- [ ] อธิบายผลที่คาดก่อนทดลองและบันทึกผลจริง
+- [ ] ตรวจบนจอเล็ก/ใหญ่ และใช้ keyboard เมื่อตัวอย่างมี interactive controls
+- [ ] ตรวจ [ตาราง compatibility](../docs/browser-compatibility.md) และบันทึก browser/version
+
+เอกสารอ้างอิงเพิ่มเติม: [มาตรฐาน/คู่มือเฉพาะบท](https://validator.w3.org/nu/) · [HTML Living Standard](https://html.spec.whatwg.org/) · [CSS Snapshot 2026](https://www.w3.org/TR/css-2026/)

@@ -1,0 +1,11 @@
+/* คำนวณขนาดรวม padding และ border; ไม่รวม margin */
+*, *::before, *::after { box-sizing: border-box; }
+/* ตั้งค่าพื้นฐานที่อ่านง่ายและไม่บังคับความกว้างหน้าจอ */
+body { margin: 0; padding: 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #172b45; background: #fff; }
+main { max-inline-size: 70rem; margin-inline: auto; overflow-wrap: anywhere; }
+a { color: #164a85; }
+:focus-visible { outline: 3px solid #164a85; outline-offset: 3px; }
+/* ใช้ logical sizing ให้เนื้อหาจำกัดความยาวบรรทัด */
+main { max-inline-size: 65ch; margin-inline: auto; }
+/* ระยะย่อหน้าตามแนว block ของเอกสาร */
+p { margin-block: 0 1rem; }

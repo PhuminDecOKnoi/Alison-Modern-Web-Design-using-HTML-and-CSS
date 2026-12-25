@@ -1,0 +1,12 @@
+/* คำนวณขนาดรวม padding และ border; ไม่รวม margin */
+*, *::before, *::after { box-sizing: border-box; }
+/* ตั้งค่าพื้นฐานที่อ่านง่ายและไม่บังคับความกว้างหน้าจอ */
+body { margin: 0; padding: 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #172b45; background: #fff; }
+main { max-inline-size: 70rem; margin-inline: auto; overflow-wrap: anywhere; }
+a { color: #164a85; }
+:focus-visible { outline: 3px solid #164a85; outline-offset: 3px; }
+/* ห้ามภาพล้น container และคงอัตราส่วน */
+img { max-inline-size: 100%; block-size: auto; }
+figure { margin-inline: 0; }
+table { border-collapse: collapse; inline-size: 100%; }
+th, td { padding: .5rem; border: 1px solid #526070; text-align: start; }

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <!-- UTF-8 รองรับภาษาไทย; viewport ให้ layout ใช้ความกว้างอุปกรณ์ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>บทที่ 04 — Native HTML และ keyboard accessibility</title>
+  <!-- แยกโครงสร้างและการนำเสนอไว้คนละไฟล์ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- skip link อยู่ก่อนเมนู เพื่อให้กด Tab ครั้งแรกไปยังเนื้อหาได้ -->
+<a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+<header><nav aria-label="เมนูหลัก"><a href="#help">คำถาม</a></nav></header>
+<main id="content" tabindex="-1">
+  <h1>เว็บที่เข้าถึงได้</h1>
+  <section id="help" aria-labelledby="help-title">
+    <h2 id="help-title">คำถามที่พบบ่อย</h2>
+    <!-- summary เป็นชื่อที่กดเปิด/ปิดได้ด้วย Enter หรือ Space -->
+    <details><summary>Semantic HTML คืออะไร</summary><p>เลือก element ตามหน้าที่ของข้อมูล</p></details>
+    <!-- ฟอร์มฝึกกรอกข้อมูลเท่านั้น ไม่มีการส่งข้อมูลจริง -->
+    <label for="demo-email">อีเมลตัวอย่าง</label>
+    <input id="demo-email" type="email" autocomplete="off" placeholder="student@example.com">
+  </section>
+</main>
+<footer>สื่อการเรียนรู้</footer>
+</body>
+</html>

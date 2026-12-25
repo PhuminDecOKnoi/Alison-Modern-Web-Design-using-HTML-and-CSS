@@ -193,3 +193,43 @@ h1 {
 - WHATWG. HTML Living Standard. https://html.spec.whatwg.org/
 - MDN Web Docs. HTML basics. https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content
 - MDN Web Docs. CSS basics. https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Styling_the_content
+
+---
+
+## Modern Web Platform 2026 — มาตรฐานและการตรวจเว็บ
+
+HTML Living Standard ไม่ใช่เลขเวอร์ชันใหม่ทุกปี; DOCTYPE ทำให้ใช้ standards mode ไม่ได้ดาวน์โหลดหรือเลือกเวอร์ชันของ HTML ส่วน CSS Snapshot 2026 เป็น Group Note ที่รวบรวมสถานะข้อกำหนดตามโมดูล ไม่ใช่คำรับรองว่า browser รองรับทั้งหมด. DOM คือโครงสร้างในหน่วยความจำ ส่วน CSSOM คือข้อมูลกฎ CSS; DevTools ช่วยตรวจ computed styles และ network.
+
+### ตัวอย่างที่รันได้ (HTML + CSS)
+
+- [index.html](../examples/week-01/index.html)
+- [style.css](../examples/week-01/style.css)
+
+เปิดด้วย local HTTP server จาก root ของ repository; ตัวอย่างแยกไฟล์เพื่อให้ทดลองได้โดยไม่กระทบตัวอย่างเดิม.
+
+```html
+<!-- main ระบุเนื้อหาหลักที่ใช้กับ landmark navigation -->
+<main id="content">
+  <h1>พื้นฐานเว็บสมัยใหม่</h1>
+  <p>HTML กำหนดความหมาย ส่วน CSS จัดรูปแบบ</p>
+  <!-- details ทำ disclosure ได้โดยไม่ต้องใช้ JavaScript -->
+  <details><summary>ตรวจสอบด้วย DevTools</summary><p>เปิด Elements และดู Computed Styles</p></details>
+</main>
+```
+
+```css
+/* กำหนดระยะด้านในตามทิศทางการเขียน ไม่ยึดซ้าย-ขวา */
+main { padding-inline: 1rem; }
+/* ใช้ fallback ก่อน แล้วเลือกขนาดตัวอักษรที่ปรับตามหน้าจอ */
+h1 { font-size: 2rem; font-size: clamp(1.5rem, 1rem + 3vw, 3rem); }
+```
+
+### Lab เพิ่มเติมและเกณฑ์ตรวจ
+
+เปิด Network แล้ว reload ตรวจว่าทั้ง HTML/CSS ได้สถานะ 200; ทดลองปิด stylesheet ใน DevTools แล้วอธิบายว่าเนื้อหายังมีความหมายหรือไม่.
+
+- [ ] อธิบายผลที่คาดก่อนทดลองและบันทึกผลจริง
+- [ ] ตรวจบนจอเล็ก/ใหญ่ และใช้ keyboard เมื่อตัวอย่างมี interactive controls
+- [ ] ตรวจ [ตาราง compatibility](../docs/browser-compatibility.md) และบันทึก browser/version
+
+เอกสารอ้างอิงเพิ่มเติม: [มาตรฐาน/คู่มือเฉพาะบท](https://html.spec.whatwg.org/multipage/syntax.html) · [HTML Living Standard](https://html.spec.whatwg.org/) · [CSS Snapshot 2026](https://www.w3.org/TR/css-2026/)

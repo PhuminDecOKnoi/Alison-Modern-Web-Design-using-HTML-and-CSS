@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <!-- UTF-8 รองรับภาษาไทย; viewport ให้ layout ใช้ความกว้างอุปกรณ์ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>บทที่ 03 — สื่อที่ยืดหยุ่นและตารางข้อมูล</title>
+  <!-- แยกโครงสร้างและการนำเสนอไว้คนละไฟล์ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="content">
+  <h1>เนื้อหาและสื่อ</h1>
+  <figure>
+    <!-- ขนาดระบุสัดส่วนจริงของ SVG; CSS ทำให้ย่อลงตามพื้นที่ -->
+    <img src="../../assets/sample-image.svg" width="840" height="480"
+         alt="ภาพแบ่งหน้าที่ HTML เป็นโครงสร้าง และ CSS เป็นรูปแบบ">
+    <figcaption>HTML และ CSS ทำงานร่วมกัน</figcaption>
+  </figure>
+  <!-- รายการซ้อนต้องอยู่ภายใน li -->
+  <ol><li>เตรียมไฟล์<ul><li>HTML</li><li>CSS</li></ul></li></ol>
+  <table>
+    <caption>ตัวอย่างเวลาเรียน</caption>
+    <thead><tr><th scope="col">บท</th><th scope="col">ชั่วโมง</th></tr></thead>
+    <tbody><tr><th scope="row">HTML</th><td>3</td></tr></tbody>
+  </table>
+  <p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">อ่านคู่มือ HTML ของ MDN</a></p>
+</main>
+</body>
+</html>

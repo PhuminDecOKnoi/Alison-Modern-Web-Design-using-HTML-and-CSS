@@ -80,7 +80,7 @@
   /* จัด logo กับ menu ให้อยู่คนละฝั่งของแกนหลัก */
   justify-content: space-between;
 
-  /* จัดให้อยู่กึ่งกลางในแกนตั้ง */
+  /* จัดให้อยู่กึ่งกลางตาม cross axis (แนวตั้งเมื่อ flex-direction: row) */
   align-items: center;
 
   /* ระยะห่างเมื่อพื้นที่แคบ */
@@ -100,6 +100,7 @@
 */
 .nav-menu {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -202,3 +203,57 @@
 - MDN Web Docs. Flexbox. https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox
 - web.dev. Learn CSS: Flexbox. https://web.dev/learn/css/flexbox
 - MDN Web Docs. Basic concepts of flexbox. https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox
+
+---
+
+## Modern Web Platform 2026 — Flexbox: intrinsic sizing และลำดับการอ่าน
+
+flex: grow shrink basis; flex-basis เป็นขนาดเริ่มต้นตามแกนหลัก. min-inline-size: 0 ช่วยให้ item หดได้ในแนวนอนตาม writing mode ปกติ; wrap เพียงอย่างเดียวไม่ช่วยคำยาวที่ไม่แตก. อย่าใช้ order หรือ row-reverse เพื่อแก้ลำดับเนื้อหา เพราะ keyboard/DOM order อาจไม่ตรงกับภาพ.
+
+### ตัวอย่างที่รันได้ (HTML + CSS)
+
+- [index.html](../examples/week-07/index.html)
+- [style.css](../examples/week-07/style.css)
+
+เปิดด้วย local HTTP server จาก root ของ repository; ตัวอย่างแยกไฟล์เพื่อให้ทดลองได้โดยไม่กระทบตัวอย่างเดิม.
+
+```html
+<main id="content">
+  <h1>Flexbox แบบยืดหยุ่น</h1>
+  <nav class="flex-nav" aria-label="เมนูตัวอย่าง">
+    <a href="#lesson">บทเรียน</a><a href="#project">โครงงาน</a>
+  </nav>
+  <div class="flex-cards">
+    <article id="lesson"><h2>บทเรียน</h2><p>พื้นฐานการจัดแกนหลัก</p></article>
+    <article id="project"><h2>โครงงาน</h2><p>ทดลองคำยาวมาก: example-long-word-without-spaces</p></article>
+  </div>
+</main>
+```
+
+```css
+/* wrap เมื่อเนื้อหาเกินพื้นที่ ไม่บังคับจำนวนคอลัมน์ */
+.flex-nav, .flex-cards { display: flex; flex-wrap: wrap; gap: 1rem; }
+.flex-nav a { padding: .5rem; }
+.flex-cards > article {
+  /* grow=1 shrink=1 basis=14rem: เริ่มที่ 14rem และแบ่งพื้นที่ */
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  border: 1px solid #526070;
+}
+@media (min-width: 45rem) {
+  /* แกนหลักเป็น row จึงจัด menu ตามแนวนอน */
+  .flex-nav { justify-content: space-between; }
+}
+```
+
+### Lab เพิ่มเติมและเกณฑ์ตรวจ
+
+ทดสอบ 320/768/1280px; เพิ่มข้อความยาวและเปรียบเทียบเมื่อปิด min-inline-size; กด Tab ตรวจลำดับการนำทางตรงกับ DOM.
+
+- [ ] อธิบายผลที่คาดก่อนทดลองและบันทึกผลจริง
+- [ ] ตรวจบนจอเล็ก/ใหญ่ และใช้ keyboard เมื่อตัวอย่างมี interactive controls
+- [ ] ตรวจ [ตาราง compatibility](../docs/browser-compatibility.md) และบันทึก browser/version
+
+เอกสารอ้างอิงเพิ่มเติม: [มาตรฐาน/คู่มือเฉพาะบท](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout) · [HTML Living Standard](https://html.spec.whatwg.org/) · [CSS Snapshot 2026](https://www.w3.org/TR/css-2026/)
